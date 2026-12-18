@@ -26,7 +26,7 @@ export type SearchResponse = {
  * During development we reuse the IP of the computer running `expo start`,
  * so the app on your phone can reach the server on your computer.
  */
-function apiBaseUrl(): string {
+export function apiBaseUrl(): string {
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
   if (fromEnv) return fromEnv.replace(/\/$/, "");
   const devHost = Constants.expoConfig?.hostUri?.split(":")[0];

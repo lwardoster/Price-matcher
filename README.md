@@ -1,5 +1,9 @@
 # Price Matcher
 
+A mobile app with two tabs: **Shop** (price matching) and **Flights** (cheap round trips from Missoula and Bozeman).
+
+## Shop tab
+
 A mobile app for shopping and price matching. Type an item and see every store's price, cheapest first.
 Pick the store you're in to see how much a price match would save, then open a full-screen
 "show the cashier" page with the competitor's price.
@@ -42,11 +46,36 @@ returns made-up **demo** prices, and the app shows a "DEMO PRICES" tag.
 - Full-screen price-match proof to show a cashier, with a link to the listing
 - Toggles: show only the cheapest listing per store, and hide used/refurbished items
 
+## Flights tab
+
+Browse cheap round trips from **Missoula (MSO)** and **Bozeman (BZN)**, cheapest first.
+
+- **Deals list:** every destination's cheapest round trip from either airport, with a "BZN saves $X" tag
+  when one airport is cheaper
+- **Filters:** trip length (long weekend, about a week, two weeks, any), USA or international, nonstop only
+- **Max price slider:** e.g. "Under $300 per person · $900 for 3"
+- **Travelers:** 2 adults + 1 child by default; flip "Show total" to see the family price
+- **Deal tags:** 🔥 30%+ or ✅ 10%+ below the route's typical price. "Typical" is the middle price across
+  all the dates we can see, plus a price history the server saves in `server/data/` every time you browse,
+  so it gets more accurate over time
+- **Price calendar:** tap a destination to see every departure day colored green/yellow/red, switch between
+  Missoula and Bozeman, tap a day, then **Check on Google Flights** to confirm the live price and book
+
+### Real fares (free)
+
+Fares come from the free [Travelpayouts](https://www.travelpayouts.com) (Aviasales) Data API. Sign up, copy
+your API token, put it in `server/.env` as `TRAVELPAYOUTS_TOKEN`, and restart the server. Without it you get
+made-up **demo** fares and a "DEMO FARES" tag.
+
+These fares are cached from recent searches people made on Aviasales, so they are a guide rather than a quote,
+and smaller airports like MSO/BZN can have gaps. Always confirm on Google Flights before booking.
+
 ## Next steps
 
 - Deploy `server/` (Render, Railway, Fly.io…) and set `EXPO_PUBLIC_API_URL` in the app so it works away from home Wi-Fi
 - Barcode scanning (`expo-camera`) to look up an item from the shelf
 - Price-drop alerts for saved items
+- Flights: "watch this route" alerts when a fare drops below your target
 
 ## Tests
 
